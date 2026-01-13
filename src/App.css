@@ -1,32 +1,42 @@
-@import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Gilroy:wght@400;500;600;700&display=swap');
-
-* {
-  font-family: 'Gilroy', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
 }
 
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-/* Custom scrollbar for dropdown */
-.mobile-menu::-webkit-scrollbar {
-  width: 4px;
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.mobile-menu::-webkit-scrollbar-track {
-  background: #f1f1f1;
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
 }
 
-.mobile-menu::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 2px;
+.card {
+  padding: 2em;
 }
 
-.mobile-menu::-webkit-scrollbar-thumb:hover {
-  background: #1e3a8a;
+.read-the-docs {
+  color: #888;
 }
-

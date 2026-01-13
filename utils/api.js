@@ -1,96 +1,60 @@
+// src/Component/utils/api.js
 import axios from 'axios';
 import { toast } from 'react-toastify';
 
-// Base URL - Change according to your backend
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-// Create Axios Instance
 const API = axios.create({
-  baseURL: BASE_URL,
-  timeout: 30000, // 30 seconds
+  baseURL: API_BASE_URL,
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Request Interceptor - Automatically add token
+// Request Interceptor
 API.interceptors.request.use(
   (config) => {
-    // Get token from localStorage
     const token = localStorage.getItem('token');
-
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-
-    // Log request in development
-    if (import.meta.env.DEV) {
-      console.log('📤 API Request:', config.method.toUpperCase(), config.url);
-    }
-
     return config;
   },
-  (error) => {
-    console.error('❌ Request Error:', error);
-    return Promise.reject(error);
-  },
+  (error) => Promise.reject(error),
 );
 
-// Response Interceptor - Handle errors globally
+// Response Interceptor
 API.interceptors.response.use(
-  (response) => {
-    // Log response in development
-    if (import.meta.env.DEV) {
-      console.log('📥 API Response:', response.config.url, response.data);
-    }
-
-    return response;
-  },
+  (response) => response,
   (error) => {
-    // Handle different error types
-    if (error.response) {
-      // Server responded with error status
-      const { status, data } = error.response;
-
-      switch (status) {
-        case 400:
-          toast.error(data.message || 'Bad Request');
-          break;
-        case 401:
-          toast.error('Unauthorized! Please login again.');
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
-          window.location.href = '/logins';
-          break;
-        case 403:
-          toast.error('Access Denied!');
-          break;
-        case 404:
-          toast.error(data.message || 'Resource not found');
-          break;
-        case 500:
-          toast.error('Server Error! Please try again later.');
-          break;
-        default:
-          toast.error(data.message || 'Something went wrong!');
-      }
-
-      // Log error in development
-      if (import.meta.env.DEV) {
-        console.error('❌ API Error:', status, data);
-      }
-    } else if (error.request) {
-      // Request made but no response
-      toast.error('Network Error! Please check your connection.');
-      console.error('❌ Network Error:', error.request);
-    } else {
-      // Something else happened
-      toast.error('Request Failed!');
-      console.error('❌ Error:', error.message);
+    if (error.response?.status === 401) {
+      localStorage.clear();
+      window.location.href = '/admin/login';
     }
-
     return Promise.reject(error);
   },
 );
+
+// ✅ NAMED EXPORTS (VERY IMPORTANT)
+export const setAuthToken = (token) => {
+  if (token) {
+    localStorage.setItem('token', token);
+    API.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    localStorage.removeItem('token');
+    delete API.defaults.headers.common['Authorization'];
+  }
+};
+
+export const setUser = (user) => {
+  localStorage.setItem('user', JSON.stringify(user));
+};
+
+export const getUser = () => {
+  const user = localStorage.getItem('user');
+  return user ? JSON.parse(user) : null;
+};
 
 export default API;
