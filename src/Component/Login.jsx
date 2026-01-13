@@ -301,21 +301,6 @@ const Login = () => {
               </div>
             </div>
 
-            {/* Demo Credentials (Remove in production) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="mt-6 p-4 bg-yellow-50 border-2 border-yellow-200 rounded-2xl"
-            >
-              <p className="text-xs font-black uppercase text-yellow-800 mb-2">
-                🔐 Demo Credentials
-              </p>
-              <div className="space-y-1 text-xs text-yellow-700 font-bold">
-                <p>Email: admin@localmate.com</p>
-                <p>Password: admin123</p>
-              </div>
-            </motion.div>
           </div>
         </motion.div>
       </div>
