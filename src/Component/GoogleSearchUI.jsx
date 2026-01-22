@@ -38,7 +38,7 @@ const DynamicGoogleSearch = () => {
   const [error, setError] = useState(null);
 
   // API Base URL
-  const API_BASE = 'http://localhost:5000/api';
+  const API_BASE = 'http://192.168.1.3:5000/api';
 
   // Fetch all listings
   const fetchListings = async () => {
