@@ -178,7 +178,7 @@ const DynamicGoogleSearch = () => {
           </div>
 
           {/* Navigation Menu */}
-          <div className="flex items-center gap-6 text-[14px] ml-[115px] pb-3 overflow-x-auto whitespace-nowrap">
+          <div className="flex items-center gap-6 text-[14px] ml-[115px]  overflow-x-auto whitespace-nowrap">
             <div className="flex items-center gap-1.5 cursor-pointer text-[#8ab4f8]">
               <span className="font-medium">AI Mode</span>
             </div>
