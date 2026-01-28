@@ -1,8 +1,17 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Ye import add karo
 import { Search, Mic, Camera, Plus, Grid, FlaskConical } from 'lucide-react';
 
 const GoogleSearchPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate(); // Navigation hook
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      // Enter press par /search page par navigate karo with query param
+      navigate(`/search`);
+    }
+  };
 
   const shortcuts = [
     {
@@ -76,6 +85,7 @@ const GoogleSearchPage = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleKeyDown} // Ye event handler add kiya
               placeholder="Search Google or type a URL"
               className="flex-grow outline-none text-[16px] text-gray-800 placeholder-[#80868b]"
             />
